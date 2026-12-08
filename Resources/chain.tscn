@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://dhtkvktm2cc0x"]
+
+[ext_resource type="Texture2D" uid="uid://dnyuhiqyolivd" path="res://Assets/Chain.png" id="1_b1cga"]
+[ext_resource type="Texture2D" uid="uid://dl1ip0qrue0lm" path="res://Assets/HeavyBall.png" id="2_5e2o0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3pu7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mk8x8"]
+radius = 5.0
+height = 26.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i3pu7"]
+radius = 40.012497
+
+[node name="Chain" type="Node2D" unique_id=968352953]
+rotation = -1.1641346
+
+[node name="ChainAnchor" type="StaticBody2D" parent="." unique_id=642489443]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChainAnchor" unique_id=175098357]
+shape = SubResource("CapsuleShape2D_i3pu7")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1422345690]
+position = Vector2(0, 15)
+node_a = NodePath("../ChainAnchor")
+node_b = NodePath("../segment")
+
+[node name="segment" type="RigidBody2D" parent="." unique_id=745881836]
+position = Vector2(0, 27)
+
+[node name="Sprite2D" type="Sprite2D" parent="segment" unique_id=2058416498]
+position = Vector2(0.99999994, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_b1cga")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="segment" unique_id=136395357]
+shape = SubResource("CapsuleShape2D_mk8x8")
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="." unique_id=1499545928]
+position = Vector2(0, 38)
+node_a = NodePath("../segment")
+node_b = NodePath("../segment2")
+
+[node name="segment2" type="RigidBody2D" parent="." unique_id=18610011]
+position = Vector2(0, 49)
+
+[node name="Sprite2D" type="Sprite2D" parent="segment2" unique_id=1061451432]
+position = Vector2(0.99999994, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_b1cga")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="segment2" unique_id=1290497593]
+shape = SubResource("CapsuleShape2D_mk8x8")
+
+[node name="PinJoint2D3" type="PinJoint2D" parent="." unique_id=1312203515]
+position = Vector2(0, 60)
+node_a = NodePath("../segment2")
+node_b = NodePath("../segment3")
+
+[node name="segment3" type="RigidBody2D" parent="." unique_id=2133806402]
+position = Vector2(0, 71)
+
+[node name="Sprite2D" type="Sprite2D" parent="segment3" unique_id=1795034501]
+position = Vector2(0.99999994, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_b1cga")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="segment3" unique_id=932265667]
+shape = SubResource("CapsuleShape2D_mk8x8")
+
+[node name="PinJoint2D4" type="PinJoint2D" parent="." unique_id=1844103604]
+position = Vector2(0, 82)
+node_a = NodePath("../segment3")
+node_b = NodePath("../segment4")
+
+[node name="segment4" type="RigidBody2D" parent="." unique_id=1496359195]
+position = Vector2(0, 93)
+
+[node name="Sprite2D" type="Sprite2D" parent="segment4" unique_id=1150317108]
+position = Vector2(0.99999994, 0)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_b1cga")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="segment4" unique_id=1101231823]
+shape = SubResource("CapsuleShape2D_mk8x8")
+
+[node name="PinJoint2D5" type="PinJoint2D" parent="." unique_id=847109044]
+position = Vector2(0, 104)
+node_a = NodePath("../segment4")
+node_b = NodePath("../lift")
+
+[node name="lift" type="RigidBody2D" parent="." unique_id=1647275485]
+
+[node name="Sprite2D" type="Sprite2D" parent="lift" unique_id=717233334]
+position = Vector2(0, 143.99997)
+rotation = -0.34906584
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_5e2o0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lift" unique_id=1095214762]
+position = Vector2(0, 142)
+shape = SubResource("CircleShape2D_i3pu7")
